@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Uqub | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.created-ticket-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.created-ticket-card{padding:16px;border:1px solid #DCE4F0;border-left:4px solid #123B8A;border-radius:12px;background:#F8FAFF;display:flex;flex-direction:column;gap:7px;color:#172554}
+.created-ticket-card strong{font-size:14px;color:#123B8A}.created-ticket-card span{font-size:12px;font-weight:700;color:#047857}.created-ticket-card small{font-size:12px;color:#64748B}.empty-created{color:#64748B;padding:10px}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <div class="logo">U</div>
+            <div>
+                <h1>Online <span>Uqub</span></h1>
+                <p>Ticket Management System</p>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="admin-icon">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+    </header>
+
+   
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <a href="homepage.html" class="nav-link active">⌂ Dashboard</a>
+        <a href="admin-ticket.html" class="nav-link create-link">＋ Create New Ticket</a>
+        
+    </nav>
+
+   
+
+    <!-- CREATED TICKETS -->
+    <section class="form-card created-tickets-section">
+        <div class="section-heading">
+            <div class="heading-icon gold-icon">🎫</div>
+            <div><h2>Created Tickets</h2><p>Ticket uumamuu fi ramadamu Telegram Group irratti qofa galmaa’a.</p></div>
+        </div>
+        <div id="createdTicketList" class="created-ticket-list"></div>
+    </section>
+
+    <!-- ASSIGNMENT SECTION -->
+    <section class="form-card">
+
+        <div class="section-heading">
+            <div class="heading-icon blue-icon">🎟</div>
+            <div>
+                <h2>Ticket Ramadi</h2>
+                <p>Assign a ticket to a user's mobile number.</p>
+            </div>
+        </div>
+
+        <div class="form-content">
+
+            <div class="input-group">
+                <label for="ticketNumber">Ticket Number</label>
+                <input
+                    type="text"
+                    id="ticketNumber"
+                    placeholder="154, 155, 156"
+                    autocomplete="off"
+                >
+                <small>Enter the available ticket number.</small>
+            </div>
+
+            <div class="input-group">
+                <p id="assignMessage" class="message" role="status" aria-live="polite"></p>
+                <label for="mobileNumber">Mobile Number</label>
+                <input
+                    type="tel"
+                    id="mobileNumber"
+                    placeholder="Enter mobile number"
+                >
+                <small>Enter the user's phone number.</small>
+            </div>
+
+        </div>
+
+        <button id="assignBtn" class="btn assign-btn">
+            <span>＋</span> Assign Ticket
+        </button>
+
+
+    </section>
+
+    <!-- TELEGRAM MANUAL MESSAGE -->
+    <section class="form-card telegram-card">
+        <div class="section-heading">
+            <div class="heading-icon blue-icon">✈</div>
+            <div>
+                <h2>Telegram Message</h2>
+                <p>Ergaa gara Telegram Group tti erguuf asitti barreessi.</p>
+            </div>
+        </div>
+        <div class="input-group">
+            <label for="telegramMessage">Your Message</label>
+            <textarea id="telegramMessage" rows="4" placeholder="Ergaa kee asitti barreessi..."></textarea>
+        </div>
+        <button type="button" id="sendTelegramBtn" class="btn assign-btn">✈ Send to Telegram</button>
+        <p id="telegramMessageStatus" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- EDIT SECTION -->
+    <section class="form-card edit-card">
+
+        <div class="section-heading">
+            <div class="heading-icon gold-icon">✎</div>
+            <div>
+                <h2>Edit Ticket</h2>
+                <p>Update the mobile number of an assigned ticket.</p>
+            </div>
+        </div>
+
+        <div class="form-content">
+
+            <div class="input-group">
+                <label for="editTicketNumber">Ticket Number</label>
+                <input
+                    type="number"
+                    id="editTicketNumber"
+                    placeholder="Enter ticket number"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="editMobile">New Mobile Number</label>
+                <input
+                    type="tel"
+                    id="editMobile"
+                    placeholder="Enter new mobile number"
+                >
+            </div>
+
+        </div>
+
+        <button id="editBtn" class="btn edit-btn">
+            <span>✎</span> Update Ticket
+        </button>
+
+        <p id="editMessage" class="message"></p>
+
+    </section>
+    <div class="success-overlay" id="successBox">
+        <div class="success-card">
+    
+            <div class="success-icon">✓</div>
+    
+            <h2>MILKAA'EERA!</h2>
+            <p class="success-text">Ticket Successfully Assigned</p>
+    
+            <div class="detail-box ticket-box">
+                <span>TICKET NUMBER</span>
+                <h1 id="successTicket">154</h1>
+            </div>
+    
+            <div class="detail-box mobile-box">
+                <span>MOBILE NUMBER</span>
+                <h1 id="successMobile">0912345678</h1>
+            </div>
+    
+            <div class="assigned-status">✓ ASSIGNED SUCCESSFULLY</div>
+    
+            <button onclick="closeSuccess()">CLOSE</button>
+    
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 <strong>Online Uqub</strong> | Ticket Management System</p>
+        <span>Secure • Simple • Reliable</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

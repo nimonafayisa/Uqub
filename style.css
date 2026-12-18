@@ -1,0 +1,494 @@
+
+:root {
+    --royal-blue: #123B8A;
+    --blue-dark: #09265E;
+    --blue-light: #EAF1FF;
+
+    --gold: #D4A017;
+    --gold-light: #FFF7DF;
+
+    --emerald: #087F5B;
+    --emerald-light: #E4F7EF;
+
+    --white: #FFFFFF;
+    --background: #F3F6FC;
+    --text: #172B4D;
+    --muted: #718096;
+    --border: #DCE4F0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--white);
+    padding: 20px 25px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 25px rgba(18, 59, 138, 0.07);
+    border: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    background: var(--royal-blue);
+    color: white;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.brand h1 {
+    font-size: 30px;
+    color: var(--royal-blue);
+}
+
+.brand h1 span {
+    color: var(--gold);
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 20px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--blue-light);
+    color: var(--royal-blue);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.admin-profile strong,
+.admin-profile small {
+    display: block;
+}
+
+.admin-profile strong {
+    font-size: 12px;
+}
+
+.admin-profile small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* WELCOME */
+
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.nav-link {
+    text-decoration: none;
+    padding: 13px 19px;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--royal-blue);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: var(--royal-blue);
+    color: white;
+    border-color: var(--royal-blue);
+    transform: translateY(-2px);
+}
+
+.create-link {
+    color: var(--emerald);
+}
+
+.status-link {
+    color: #A47708;
+}
+
+
+/* FORM CARDS */
+
+.form-card {
+    background: white;
+    padding: 27px;
+    border-radius: 17px;
+    border: 2px solid var(--border);
+    margin-bottom: 22px;
+    box-shadow: 0 5px 20px rgba(20, 40, 80, 0.05);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.blue-icon {
+    background: var(--blue-light);
+    color: var(--royal-blue);
+}
+
+.gold-icon {
+    background: var(--gold-light);
+    color: #A47708;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--royal-blue);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 23px;
+    margin-top: 3px;
+}
+
+.form-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 9px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    background: #FFFFFF;
+    color: #172B4D;
+    border: 2px solid #C8D5E8;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #9AA8BC;
+}
+
+.input-group input:focus {
+    border-color: var(--royal-blue);
+    box-shadow: 0 0 0 4px rgba(18, 59, 138, 0.10);
+}
+
+.input-group small {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* BUTTONS */
+
+.btn {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn span {
+    margin-right: 7px;
+    font-size: 28px;
+}
+
+.assign-btn {
+    background: var(--royal-blue);
+    color: white;
+}
+
+.assign-btn:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(18, 59, 138, 0.2);
+}
+
+.edit-btn {
+    background: var(--gold);
+    color: #252525;
+}
+
+.edit-btn:hover {
+    background: #BD8B0B;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(212, 160, 23, 0.2);
+}
+
+.message {
+    font-size: 26px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px 10px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+footer strong {
+    color: var(--royal-blue);
+}
+
+footer span {
+    display: block;
+    margin-top: 5px;
+    color: var(--emerald);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .brand h1 {
+        font-size: 30px;
+    }
+
+    .admin-profile strong {
+        font-size: 20px;
+    }
+
+    .welcome {
+        padding: 23px 18px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .welcome-icon {
+        font-size: 38px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .form-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-card {
+        padding: 20px 16px;
+    }
+
+    
+
+    .nav-link {
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-profile {
+        display: none;
+    }
+
+    .welcome-icon {
+        display: none;
+    }
+}
+
+/* Assignment validation message appears above the mobile number field */
+#assignMessage 
+{ margin: 0 0 10px;
+     padding: 10px 12px;
+      border-radius: 9px; 
+      background: #F1F5F9; 
+      font-size: 13px; 
+      font-weight: 700; 
+      line-height: 1.5;
+     }
+     .success-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 15, 35, 0.85);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+    
+    .success-card {
+        background: white;
+        width: 100%;
+        max-width: 520px;
+        padding: 35px 25px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        animation: showBox 0.35s ease;
+    }
+    
+    @keyframes showBox {
+        from {
+            transform: scale(0.7);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+    
+    .success-icon {
+        width: 75px;
+        height: 75px;
+        background: #D1FAE5;
+        color: #059669;
+        border-radius: 50%;
+        font-size: 50px;
+        font-weight: bold;
+        margin: auto;
+    }
+    
+    .success-card h2 {
+        color: #059669;
+        font-size: 30px;
+        margin: 15px 0 5px;
+    }
+    
+    .success-text {
+        color: #64748B;
+        font-size: 16px;
+    }
+    
+    .detail-box {
+        padding: 18px 12px;
+        margin-top: 18px;
+        border-radius: 16px;
+    }
+    
+    .detail-box span {
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+    
+    .detail-box h1 {
+        font-size: 38px;
+        font-weight: 900;
+        margin: 10px 0 0;
+        overflow-wrap: anywhere;
+    }
+    
+    .ticket-box {
+        background: #E8EFFF;
+        color: #123B8A;
+    }
+    
+    .mobile-box {
+        background: #D1FAE5;
+        color: #047857;
+    }
+    
+    .assigned-status {
+        background: #ECFDF5;
+        color: #059669;
+        padding: 13px;
+        border-radius: 10px;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+    
+    .success-card button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 20px;
+        background: #123B8A;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
